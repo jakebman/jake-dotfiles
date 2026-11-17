@@ -579,6 +579,7 @@ typo yesteday yesterday
 typo yest yesterday
 typo wortree worktree
 typo jfd jdf
+typo djf jdf
 typo jdkf jdf
 typo jmf jmg
 typo ws jws
