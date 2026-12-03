@@ -17,6 +17,7 @@
         -ocmmit -aliases -config-todo \
         -mr-up -helps \
         -ignroed \
+        -autostashs \
         -stat \
         -lop -lopg \
     \
@@ -97,6 +98,7 @@
 	alais = alias
 	alises = aliases
 	autohors = authors
+	autostashs = autostash
 	pb = bp # alias defined below to do big-picture stuff implicitly
 	config-todo = config-todos
 	comit = commit
