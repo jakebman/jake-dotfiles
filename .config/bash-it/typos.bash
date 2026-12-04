@@ -351,6 +351,7 @@ typo pws pwd
 typo wpd pwd
 
 typo brow browse
+typo brpw browse
 typo borse browse
 typo borws browse
 typo rowse browse
