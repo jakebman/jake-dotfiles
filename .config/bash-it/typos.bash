@@ -520,6 +520,7 @@ typo pul pull
 typo ull pull
 typo upll pull
 typo pulll pull
+typo qpull pull
 typo "[ush" push  # quoting is for vim's benefit, otherwise open brace dangles
 typo "push]" push # ditto
 typo auto autostash
