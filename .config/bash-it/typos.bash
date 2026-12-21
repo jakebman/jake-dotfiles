@@ -194,6 +194,8 @@ typo catg cat
 typo catr cat
 typo qcat cat
 
+typo json 'jq .'
+
 # G is closer to B than C on the keyboard
 typo gat bat
 typo bathhelp bathelp
