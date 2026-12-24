@@ -455,6 +455,35 @@
 	# TODO: it would be nice do more with this
 	type = help
 
+	browse = "!f() { \n\
+		local URL \n\
+		if ! URL=$(git browse-url \"${1:remote}\") then \n\
+			return 1 \n\
+		fi \n\
+		browse \"$URL\" \n\
+	} ; f"
+	browse-url = "!f() { \n\
+		local remote=${1:origin} \n\
+		# if there's a configured browser URL for this, just use it \n\
+		if URL=$(git config \"remote.${remote}.browse-url\"); then \n\
+			printf '%s\\n' \"$URL\"; \n\
+		elif URL=$(git remote get-url \"$remote\") | git browser-url--munge); then \n\
+			printf '%s\\n' \"$URL\"; \n\
+		else \n\
+			>&2 printf 'Unable to find URL for remote %1$s.Consider `git config remote.%1$q.browser-url %2$q # or some better value \\n' \"$remote\" \"$(git remote get-url \"$remote\")\" \n\
+			return 1 \n\
+		fi \n\
+	} ; f"
+
+	browse-url--munge = "!f() { \n\
+		# TODO: this needs an error case if browser-url is ever to get a failure from it \n\
+		# Transforms git@foo:bar/baz.git to https://foo/bar/baz \n\
+		sed -E \\\n\
+			-e 's#^git@([^:]+):#https://\\1/#' \\\n\
+			-e 's/\\.git$//' \n\
+	} ; f"
+
+
 	# re-implementing git-alias from git-extras to respect multi-line strings and use git-config subcommands
 	# TODO: it would be cool to take some config --flags like --names-only
 	# TODO: once I figure out the 'type expands aliases deeply' tech in bash-land, borrow it here.
